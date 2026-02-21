@@ -12,7 +12,7 @@ import HeroSection from '@/components/dashboard/HeroSection';
 import FeaturesSection from '@/components/dashboard/FeaturesSection';
 import PortfolioSection from '@/components/dashboard/PortfolioSection';
 export default function Dashboard() {
-  const { user, signOut } = useAuthContext();
+  const { user, signOut,session } = useAuthContext();
   const navigate = useNavigate();
   const [joinId, setJoinId] = useState('');
   const [creating, setCreating] = useState(false);
@@ -50,7 +50,10 @@ export default function Dashboard() {
     const match = id.match(/meet\/([a-f0-9-]+)/);
     navigate(`/meet/${match ? match[1] : id}`);
   };
-
+if(session === null) {
+  navigate('/auth');
+  return null;
+}
   const displayName = user?.user_metadata?.display_name || user?.email?.split('@')[0] || 'User';
 
   return (
@@ -72,7 +75,10 @@ export default function Dashboard() {
             <span className="text-sm text-muted-foreground hidden sm:block">
               Hi, {displayName}
             </span>
-            <Button variant="ghost" size="sm" onClick={signOut}>
+            <Button variant="ghost" size="sm" onClick={()=>{
+              signOut();
+              navigate('/auth');
+            }}>
               <LogOut className="h-4 w-4 mr-2" /> Sign Out
             </Button>
           </div>
